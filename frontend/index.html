@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HexaBlock Solver</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>HexaBlock Solver</h1>
+      <p class="subtitle">Photograph your puzzle and get the solution instantly</p>
+    </header>
+
+    <!-- Step 1: Capture -->
+    <section id="section-capture" class="card active">
+      <h2>1. Capture Puzzle</h2>
+      <p class="hint">Hold your phone <strong>directly overhead</strong> for best results.</p>
+      <div class="btn-row">
+        <button id="btn-camera" class="btn primary">📷 Use Camera</button>
+        <label class="btn secondary" for="file-input">🖼 Upload Image</label>
+        <input id="file-input" type="file" accept="image/*" hidden />
+      </div>
+      <!-- Hidden video + canvas for camera capture -->
+      <video id="video" autoplay playsinline></video>
+      <canvas id="canvas-capture" hidden></canvas>
+      <div id="camera-controls" hidden>
+        <button id="btn-snap" class="btn primary">Snap Photo</button>
+        <button id="btn-cancel-camera" class="btn secondary">Cancel</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Preview + Analyze -->
+    <section id="section-preview" class="card" hidden>
+      <h2>2. Preview &amp; Analyze</h2>
+      <div class="preview-grid">
+        <div>
+          <p class="label">Captured photo</p>
+          <img id="img-preview" alt="Preview" />
+        </div>
+        <div>
+          <p class="label">Detection overlay</p>
+          <img id="img-debug" alt="Detection debug" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="btn-analyze" class="btn primary">🔍 Analyze</button>
+        <button id="btn-retake" class="btn secondary">Retake</button>
+      </div>
+      <div id="analyze-status" class="status"></div>
+    </section>
+
+    <!-- Step 3: Detected state editor -->
+    <section id="section-detected" class="card" hidden>
+      <h2>3. Detected Puzzle</h2>
+      <p class="hint">Verify the board and pieces below. Edit if needed, then solve.</p>
+      <div class="canvas-row">
+        <div>
+          <p class="label">Board (<span id="board-cell-count">0</span> cells)</p>
+          <canvas id="canvas-board"></canvas>
+        </div>
+        <div>
+          <p class="label">Pieces (<span id="piece-count">0</span>)</p>
+          <canvas id="canvas-pieces"></canvas>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="btn-solve" class="btn primary">⚡ Solve</button>
+        <button id="btn-reanalyze" class="btn secondary">Re-analyze</button>
+      </div>
+      <div id="solve-status" class="status"></div>
+    </section>
+
+    <!-- Step 4: Solution -->
+    <section id="section-solution" class="card" hidden>
+      <h2>4. Solution</h2>
+      <p id="solve-time" class="hint"></p>
+      <canvas id="canvas-solution"></canvas>
+      <div class="btn-row">
+        <button id="btn-new" class="btn primary">New Puzzle</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+services:
+  hexasolver:
+    build: .
+    ports:
+      - "8080:8000"
+    restart: unless-stopped
+    # Camera access requires HTTPS in most browsers.
+    # For local dev over HTTP, use localhost (not an IP).
+    # For remote access, put a reverse proxy with TLS in front.
